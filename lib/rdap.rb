@@ -3,7 +3,7 @@ require 'net/http'
 require 'ipaddr'
 
 module RDAP
-  VERSION = "1.0.1"
+  VERSION = "1.0.2"
   BOOTSTRAP = "https://rdap.org/"
   TYPES = [:domain, :ip, :autnum].freeze
   HEADERS = {
@@ -93,7 +93,7 @@ module RDAP
     case response
     when Net::HTTPSuccess
       if !response.body
-        raise EmptyResponse.new("[#{response.code}] #{response.message}")
+        raise EmptyResponse.new("[#{response.code}] #{response.message} (#{uri.host})")
       end
       document = JSON.parse(response.body)
       if document["errorCode"]
@@ -103,16 +103,16 @@ module RDAP
     when Net::HTTPNotFound
       # 404 sometimes return details in the JSON body so we threat them later
       if response.body.size > 0 and (document = JSON.parse(response.body) rescue nil)
-        raise NotFound.new("[#{document["errorCode"]}] #{document["title"]}")
+        raise NotFound.new("[#{document["errorCode"]}] #{document["title"]} (#{uri.host})")
       else
-        raise NotFound.new("[#{response.code}] #{response.message}")
+        raise NotFound.new("[#{response.code}] #{response.message} (#{uri.host})")
       end
     when Net::HTTPTooManyRequests
-      raise TooManyRequests.new("[#{response.code}] #{response.message}")
+      raise TooManyRequests.new("[#{response.code}] #{response.message} (#{uri.host})")
     when Net::HTTPRedirection
       get_follow_redirects(URI(response["location"]), timeout: timeout, headers: headers, redirection_limit: redirection_limit - 1)
     else
-      raise ServerError.new("[#{response.code}] #{response.message}")
+      raise ServerError.new("[#{response.code}] #{response.message} (#{uri.host})")
     end
   rescue OpenSSL::SSL::SSLError => e
     raise SSLError.new("#{e.message} (#{uri.host})")

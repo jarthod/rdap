@@ -1,6 +1,6 @@
 {
   "description": "RDAP bootstrap file for Domain Name System registrations",
-  "publication": "2026-06-26T18:00:02Z",
+  "publication": "2026-12-02T20:00:03Z",
   "services": [
     [
       [
@@ -118,6 +118,15 @@
       ],
       [
         "https://rdap.aliregistry.cn/rdap/"
+      ]
+    ],
+    [
+      [
+        "bh",
+        "xn--mgbcpq6gpa1a"
+      ],
+      [
+        "https://rdap.bhregistry.bh/rdap/"
       ]
     ],
     [
@@ -674,6 +683,14 @@
     ],
     [
       [
+        "radio"
+      ],
+      [
+        "https://rdap.centralnic.com/radio/"
+      ]
+    ],
+    [
+      [
         "reit"
       ],
       [
@@ -882,15 +899,6 @@
     ],
     [
       [
-        "xn--55qw42g",
-        "xn--zfr164b"
-      ],
-      [
-        "https://rdap.conac.cn/"
-      ]
-    ],
-    [
-      [
         "crown"
       ],
       [
@@ -1087,6 +1095,7 @@
         "cheap",
         "church",
         "cipriani",
+        "circle",
         "citadel",
         "city",
         "claims",
@@ -1184,6 +1193,7 @@
         "gold",
         "golf",
         "goodyear",
+        "got",
         "graphics",
         "gratis",
         "green",
@@ -1195,7 +1205,6 @@
         "hdfc",
         "hdfcbank",
         "healthcare",
-        "helsinki",
         "hermes",
         "hkt",
         "hockey",
@@ -1227,8 +1236,8 @@
         "jewelry",
         "jio",
         "jll",
+        "jot",
         "juegos",
-        "juniper",
         "kaufen",
         "kerryhotels",
         "kerryproperties",
@@ -1312,6 +1321,7 @@
         "pnc",
         "poker",
         "post",
+        "pr",
         "pro",
         "productions",
         "progressive",
@@ -1341,12 +1351,14 @@
         "rogers",
         "run",
         "rwe",
+        "safety",
         "sale",
         "salon",
         "sanofi",
         "sarl",
         "saxo",
         "sbi",
+        "sc",
         "scholarships",
         "school",
         "schule",
@@ -1358,7 +1370,6 @@
         "shoes",
         "shopping",
         "show",
-        "sina",
         "singles",
         "ski",
         "soccer",
@@ -1431,7 +1442,6 @@
         "watch",
         "watches",
         "weber",
-        "weibo",
         "weir",
         "wine",
         "works",
@@ -1442,7 +1452,6 @@
         "xn--5su34j936bgsg",
         "xn--5tzm5g",
         "xn--6frz82g",
-        "xn--9krt00a",
         "xn--b4w605ferd",
         "xn--bck1b9a5dre4c",
         "xn--cck2b3b",
@@ -1525,6 +1534,20 @@
       ],
       [
         "https://rdap.mobile-registry.com/rdap/"
+      ]
+    ],
+    [
+      [
+        "sina",
+        "weibo",
+        "xn--55qw42g",
+        "xn--55qx5d",
+        "xn--9krt00a",
+        "xn--io0a7i",
+        "xn--zfr164b"
+      ],
+      [
+        "https://rdap.ngtld.cn/"
       ]
     ],
     [
@@ -2465,6 +2488,14 @@
     ],
     [
       [
+        "gf"
+      ],
+      [
+        "https://rdap.nic.gf/"
+      ]
+    ],
+    [
+      [
         "gmx"
       ],
       [
@@ -2945,6 +2976,14 @@
     ],
     [
       [
+        "mq"
+      ],
+      [
+        "https://rdap.nic.mq/"
+      ]
+    ],
+    [
+      [
         "ms"
       ],
       [
@@ -3097,6 +3136,15 @@
     ],
     [
       [
+        "kr",
+        "xn--3e0b707e"
+      ],
+      [
+        "https://rdap.nic.or.kr/"
+      ]
+    ],
+    [
+      [
         "osaka"
       ],
       [
@@ -3241,14 +3289,6 @@
     ],
     [
       [
-        "radio"
-      ],
-      [
-        "https://rdap.nic.radio/"
-      ]
-    ],
-    [
-      [
         "re"
       ],
       [
@@ -3277,14 +3317,6 @@
       ],
       [
         "https://rdap.nic.rugby/"
-      ]
-    ],
-    [
-      [
-        "safety"
-      ],
-      [
-        "https://rdap.nic.safety/"
       ]
     ],
     [
@@ -4105,14 +4137,6 @@
     ],
     [
       [
-        "circle"
-      ],
-      [
-        "https://rdap.nominet.uk/circle/"
-      ]
-    ],
-    [
-      [
         "cymru"
       ],
       [
@@ -4177,14 +4201,6 @@
     ],
     [
       [
-        "got"
-      ],
-      [
-        "https://rdap.nominet.uk/got/"
-      ]
-    ],
-    [
-      [
         "gucci"
       ],
       [
@@ -4229,14 +4245,6 @@
       ],
       [
         "https://rdap.nominet.uk/jobs/"
-      ]
-    ],
-    [
-      [
-        "jot"
-      ],
-      [
-        "https://rdap.nominet.uk/jot/"
       ]
     ],
     [
@@ -4876,7 +4884,6 @@
       [
         "anquan",
         "shouji",
-        "xihuan",
         "xn--vuq861b",
         "yun"
       ],
@@ -5176,8 +5183,6 @@
     [
       [
         "xn--1qqw23a",
-        "xn--55qx5d",
-        "xn--io0a7i",
         "xn--xhq521b"
       ],
       [
@@ -5214,6 +5219,14 @@
       ],
       [
         "https://tld-rdap.verisign.com/verisign/v1/"
+      ]
+    ],
+    [
+      [
+        "web"
+      ],
+      [
+        "https://tld-rdap.verisign.com/web/v1/"
       ]
     ],
     [

@@ -92,6 +92,7 @@ The bundled files are refreshed with `rake bootstrap:update` (maintainers do thi
 
 ## Changelog
 
+- **1.0.2** (2026-12-18) - Include the host that answered (bootstrap or authoritative server) in `NotFound`, `TooManyRequests`, `EmptyResponse` and `ServerError` messages, like `ConnectionError` already does. Refresh the bundled IANA bootstrap files.
 - **1.0.1** (2026-09-10) - Wrap transport-level failures (connection reset/refused, DNS errors, timeouts, server closing the connection mid-response, ...) as `RDAP::ConnectionError < ServerError < Error` instead of letting `EOFError`, `Net::ReadTimeout`, `Errno::*` & co. leak out.
 - **1.0.0** (2026-06-27) - Query the authoritative RDAP server directly using the bundled IANA bootstrap files, only falling back to the public bootstrap server (rdap.org) for objects not yet covered. This greatly reduces reliance on the bootstrap server and its rate limits. `.as` now raises `ArgumentError` for invalid AS numbers and `.ip` raises `IPAddr::InvalidAddressError` for invalid IPs (instead of silently querying the bootstrap server). Now requires Ruby >= 3.2. Refresh the bundled files with `rake bootstrap:update`.
 - **0.1.5** (2022-12-29) - Add `application/json, */*` fallback Accept types to support rdap.nic.fr which does not like `application/rdap+json` (as of 2022-12-29). I also contacted them to report this issue.

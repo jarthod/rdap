@@ -81,7 +81,7 @@ describe RDAP do
     it "raises an error for wrong type" do
       expect {
         RDAP.domain("8.8.8.8")
-      }.to raise_error(RDAP::NotFound, "[404] Not Found")
+      }.to raise_error(RDAP::NotFound, "[404] Not Found (rdap.org)")
       expect(WebMock).to have_requested(:get, 'https://rdap.org/domain/8.8.8.8').once
     end
 
@@ -96,7 +96,7 @@ describe RDAP do
     it "raises an error for domain not found" do
       expect {
         RDAP.domain("jsiqpmcurt.design")
-      }.to raise_error(RDAP::NotFound, "[404] Not found")
+      }.to raise_error(RDAP::NotFound, "[404] Not found (rdap.nic.design)")
       expect(WebMock).to have_requested(:get, 'https://rdap.nic.design/domain/jsiqpmcurt.design').once
     end
 
@@ -104,21 +104,21 @@ describe RDAP do
       stub_request(:get, "https://rdap.verisign.com/com/v1/domain/jsiqpmcurt.com").to_return(status: [404, ""])
       expect {
         RDAP.domain("jsiqpmcurt.com")
-      }.to raise_error(RDAP::NotFound, "[404] ")
+      }.to raise_error(RDAP::NotFound, "[404]  (rdap.verisign.com)")
     end
 
     it "raises an error for throttling", vcr: false do
       stub_request(:get, "https://rdap.org/domain/test.com").to_return(status: [429, "Too Many Requests"])
       expect {
         RDAP.domain("test.com", server: "https://rdap.org")
-      }.to raise_error(RDAP::TooManyRequests, "[429] Too Many Requests")
+      }.to raise_error(RDAP::TooManyRequests, "[429] Too Many Requests (rdap.org)")
     end
 
     it "raises an error for empty body", vcr: false do
       stub_request(:get, "https://rdap.org/domain/test.com").to_return(status: [204, "No Content"])
       expect {
         RDAP.domain("test.com", server: "https://rdap.org")
-      }.to raise_error(RDAP::EmptyResponse, "[204] No Content")
+      }.to raise_error(RDAP::EmptyResponse, "[204] No Content (rdap.org)")
     end
 
     it "raises an error for invalid JSON", vcr: false do
