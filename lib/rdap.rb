@@ -3,7 +3,7 @@ require 'net/http'
 require 'ipaddr'
 
 module RDAP
-  VERSION = "1.0.2"
+  VERSION = "1.1.0"
   BOOTSTRAP = "https://rdap.org/"
   TYPES = [:domain, :ip, :autnum].freeze
   HEADERS = {
@@ -23,7 +23,8 @@ module RDAP
 
   def self.domain name, server: nil, **opts
     tld = name.to_s.chomp('.').split('.').last
-    server ||= dns_index[tld.downcase] if tld
+    # rdap.org only knows the IANA servers too, so there is no point asking it
+    server ||= (tld && dns_index[tld.downcase]) or raise NotFound.new("No RDAP server known for TLD .#{tld}")
     query name, type: :domain, server: server, **opts
   end
 

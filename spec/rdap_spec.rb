@@ -78,11 +78,16 @@ describe RDAP do
       expect(WebMock).to have_requested(:get, 'https://rdap.nic.fr/domain/airport.fr').once
     end
 
-    it "raises an error for wrong type" do
-      expect {
-        RDAP.domain("8.8.8.8")
-      }.to raise_error(RDAP::NotFound, "[404] Not Found (rdap.org)")
-      expect(WebMock).to have_requested(:get, 'https://rdap.org/domain/8.8.8.8').once
+    it "raises NotFound without any request for TLDs missing from the bootstrap file", vcr: false do
+      expect { RDAP.domain("updown.io") }.to raise_error(RDAP::NotFound, "No RDAP server known for TLD .io")
+      expect { RDAP.domain("8.8.8.8") }.to raise_error(RDAP::NotFound, "No RDAP server known for TLD .8")
+      expect { RDAP.domain("") }.to raise_error(RDAP::NotFound, "No RDAP server known for TLD .")
+      expect(WebMock).not_to have_requested(:get, /rdap\.org/)
+    end
+
+    it "still queries the given server for TLDs missing from the bootstrap file", vcr: false do
+      stub_request(:get, "https://rdap.org/domain/updown.io").to_return(status: [404, "Not Found"])
+      expect { RDAP.domain("updown.io", server: "https://rdap.org") }.to raise_error(RDAP::NotFound, "[404] Not Found (rdap.org)")
     end
 
     it "queries the authoritative server directly from the bundled bootstrap files" do
@@ -147,8 +152,8 @@ describe RDAP do
 
     it "raises an error for an invalid URI" do
       expect {
-        RDAP.domain("u$&~(!*@&@^#}")
-      }.to raise_error(URI::InvalidURIError, %r{bad URI ?\(is not URI\?\): "https://rdap\.org/domain/u\$&~})
+        RDAP.domain("u$&~(!*@&@^#}.com")
+      }.to raise_error(URI::InvalidURIError, %r{bad URI ?\(is not URI\?\): "https://rdap\.verisign\.com/com/v1/domain/u\$&~})
     end
 
     it "raises an error for invalid options" do
